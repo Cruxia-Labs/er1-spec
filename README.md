@@ -1,5 +1,10 @@
 # ER1 — Epistemic Receipt v1
 
+[![PyPI](https://img.shields.io/badge/PyPI-er1--verify_1.0.1-EB0F10?style=flat-square)](https://pypi.org/project/er1-verify/)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-111111?style=flat-square)](LICENSE)
+[![Verifiers: Py · Node · WebCrypto](https://img.shields.io/badge/Verifiers-Python_%7C_Node_%7C_WebCrypto-111111?style=flat-square)](https://cruxfile.org/)
+[![Telemetry: Zero](https://img.shields.io/badge/Verify-Offline_12ms-111111?style=flat-square)](#whats-in-the-spec-repo)
+
 **An open, offline-verifiable format for proving the constraint state an autonomous AI agent's action was checked against** — portable, recomputable in any language. The verdict is recomputed, never trusted.
 
 <p align="center"><img src="https://raw.githubusercontent.com/Cruxia-Labs/er1-spec/v1.0.1/media/verify_hero.gif" alt="Two independent verifiers re-deriving the same verdict from the frozen golden vectors, offline" width="760"></p>
@@ -126,3 +131,5 @@ patent grant, the license an open format's adopters can build on. © 2026 Cruxia
 someone who doesn't trust the producer's tooling.
 [sagrada-linter](https://github.com/Cruxia-Labs/sagrada-linter) is the first tool that emits one — and we'd
 rather the format outlive any one tool, including ours. → [Cruxia-Labs](https://github.com/Cruxia-Labs)*
+
+**Cruxia-Labs Ecosystem:** [`cruxia`](https://github.com/Cruxia-Labs/cruxia) · [`onesesh`](https://github.com/Cruxia-Labs/onesesh) · [`collexiv-capsules`](https://github.com/Cruxia-Labs/collexiv-capsules) · [`sagrada-linter`](https://github.com/Cruxia-Labs/sagrada-linter) · [`sagrada-distill`](https://github.com/Cruxia-Labs/sagrada-distill) · [`sagrada-mcp`](https://github.com/Cruxia-Labs/sagrada-mcp) · [`campanile`](https://github.com/Cruxia-Labs/campanile) · [`buto`](https://github.com/Cruxia-Labs/buto)
