@@ -14,31 +14,131 @@
       python3 -m http.server 8000        # then open http://localhost:8000/verify/
 -->
 <style>
-  body { font-family: ui-monospace, Menlo, Consolas, monospace; max-width: 60rem;
-         margin: 2rem auto; padding: 0 1rem; background: #faf7f2; color: #222; }
-  h1 { font-size: 1.1rem; }
-  textarea { width: 100%; height: 14rem; box-sizing: border-box; font: inherit; }
-  #drop { border: 2px dashed #999; padding: .6rem; margin: .5rem 0; color: #555; }
-  #drop.over { border-color: #3a7; background: #eefaf2; }
-  button { font: inherit; padding: .35rem 1rem; }
-  .verified { color: #176e2e; } .failed { color: #a11212; } .unsupported { color: #8a5a00; }
-  ul { margin: .2rem 0 .6rem 1.4rem; }
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --ink: #1d1d1f;
+    --muted: #515154;
+    --border: rgba(0, 0, 0, 0.10);
+    --accent: #0071e3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    font-size: 15px;
+    line-height: 1.47;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  header.localnav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 1.25rem;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  main {
+    max-width: 60rem;
+    margin: 2.25rem auto;
+    padding: 0 1.25rem;
+  }
+  h1 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.75rem;
+  }
+  .lead { color: var(--muted); font-size: 15px; margin: 0 0 1.25rem; }
+  code, textarea {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  textarea {
+    width: 100%;
+    height: 14rem;
+    font-size: 13px;
+    padding: 0.9rem 1rem;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  #drop {
+    border: 1.5px dashed rgba(0, 0, 0, 0.22);
+    border-radius: 18px;
+    background: var(--surface);
+    padding: 0.9rem 1.1rem;
+    margin: 0.75rem 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  #drop.over { border-color: var(--accent); background: rgba(0, 113, 227, 0.06); }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0.55rem 1.35rem;
+    border-radius: 980px;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .verified { color: #176e2e; }
+  .failed { color: #a11212; }
+  .unsupported { color: #8a5a00; }
+  ul { margin: .35rem 0 .6rem 1.4rem; }
   li.err { color: #a11212; }
-  li.gap { color: #8a5a00; }   /* a declared coverage gap: verified, but not fully checked */
-  .item { margin: .5rem 0; padding: .4rem .6rem; background: #fff; border: 1px solid #ddd; }
-  small { color: #666; }
+  li.gap { color: #8a5a00; }
+  .item {
+    margin: .65rem 0;
+    padding: .85rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    font-size: 14px;
+  }
+  small { color: var(--muted); font-size: 12px; }
+  footer {
+    max-width: 60rem;
+    margin: 2.5rem auto 2rem;
+    padding: 1rem 1.25rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
-<h1>ER1 in-browser verifier — internal test page</h1>
-<p><small>Recomputes the verdict from the receipt's signed pre-state and checks the Ed25519
-signature, action binding, and state-root — entirely in this page (WebCrypto; zero network).
-Accepts a single receipt or a <code>golden_vectors.json</code> bundle.</small></p>
+<header class="localnav">ER1 Specification · Client-Side WebCrypto Verifier</header>
+<main>
+<h1>ER1 in-browser receipt verifier</h1>
+<p class="lead">Recomputes the verdict from the receipt's signed pre-state and checks the Ed25519
+signature, action binding, and state-root locally via WebCrypto with zero network calls.
+Accepts a single receipt or a <code>golden_vectors.json</code> bundle.</p>
 
-<div id="drop">drop a receipt .json here — or paste below</div>
+<div id="drop">Drop a receipt <code>.json</code> file here — or paste below</div>
 <textarea id="input" spellcheck="false" placeholder='{"schema_version": "action-receipt/v0", ...}'></textarea>
-<p><button id="run">Verify</button></p>
+<p><button id="run" type="button">Verify Receipt</button></p>
 <div id="out"></div>
+</main>
+<footer>Offline W3C WebCrypto reference verifier for <code>verify/er1_verify.browser.mjs</code> · Apache-2.0</footer>
 
 <script type="module">
   import { verify, verifyJson, receiptHash, loadDocument, MAX_BYTES, Er1MalformedReceipt, Er1UnsupportedCryptoError }
